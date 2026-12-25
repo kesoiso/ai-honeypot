@@ -53,5 +53,21 @@ module "real_network" {
     network = "real"
   }
 }
+module "decoy_vm" {
+  source              = "./modules/vm"
+  name_prefix         = "decoy"
+  location            = azurerm_resource_group.decoy.location
+  resource_group_name = azurerm_resource_group.decoy.name
+  practice_tags = {
+    project = "ai-honeypot"
+    network = "decoy"
 
+  }
+  subnet_id      = module.decoy_network.subnet_id
+  vm_count       = 1
+  vm_size        = var.vm_size
+  admin_user     = var.admin_user
+  ssh_public_key = var.ssh_public_key
+
+}
 
