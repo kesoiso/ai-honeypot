@@ -32,11 +32,18 @@ resource "azurerm_network_security_group" "main" {
     destination_address_prefix = "*"
 
   }
-  
 
-
-
-
+  security_rule {
+    name                       = "management-ssh-${var.name_prefix}"
+    priority                   = 110
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "2223"
+    source_address_prefix      = var.my_ip
+    destination_address_prefix = "*"
+  }
 
 }
 

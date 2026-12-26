@@ -22,7 +22,7 @@ resource "azurerm_network_interface" "main" {
   }
 }
 resource "azurerm_linux_virtual_machine" "main" {
-  count                 = var.vm_count 
+  count                 = var.vm_count
   name                  = "vm-${var.name_prefix}-${count.index}"
   location              = var.location
   resource_group_name   = var.resource_group_name
